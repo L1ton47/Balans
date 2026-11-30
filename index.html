@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BALANS — бухгалтерські послуги</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf6;--g:#0f3d33;--g2:#e3ebe5;--g3:#c6d6cc;--ink:#18211e;--mu:#5d6b65;--ln:#d9ddd3;--am:#b8832f;--w:#fff;--d:'Source Serif 4',Georgia,serif;--b:'Source Sans 3',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;font:400 17px/1.6 var(--b);color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:var(--d);font-weight:500;margin:0;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.6vw,54px)}
+p{margin:0}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:92px 0}
+.btn{display:inline-block;border:1.5px solid var(--g);background:var(--g);color:#fff;padding:14px 28px;cursor:pointer;text-decoration:none;font-weight:600;border-radius:3px;transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--g)}
+.btn.o{background:transparent;color:var(--g)}.btn.o:hover{background:var(--g);color:#fff}
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(250,250,246,.96);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{font:600 25px var(--d);text-decoration:none;color:var(--g);letter-spacing:.02em}
+.logo i{font-style:normal;color:var(--am)}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-size:15px;color:var(--mu);font-weight:500}nav a:hover{color:var(--g)}
+.burger{display:none;width:44px;height:44px;border:1.5px solid var(--g);background:none;border-radius:3px;cursor:pointer}
+/* hero */
+.hero{padding:128px 0 76px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,78px)}
+.hero p.l{margin:22px 0 28px;font-size:19px;color:var(--mu);max-width:470px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.led{background:var(--w);border:1px solid var(--ln);padding:28px 30px;background-image:linear-gradient(transparent 39px,var(--g2) 40px);background-size:100% 40px;box-shadow:10px 10px 0 var(--g2)}
+.led h3{font-size:22px;background:var(--w);display:inline-block;padding-right:10px}
+.led small{display:block;color:var(--mu);font-size:13px;background:var(--w);width:max-content;padding-right:8px}
+.lr{display:flex;justify-content:space-between;gap:14px;height:40px;align-items:center}
+.lr span{background:var(--w);padding-right:8px}.lr b{font:500 18px var(--d);background:var(--w);padding-left:8px;font-variant-numeric:tabular-nums}
+.lr.tot b{border-bottom:4px double var(--g);color:var(--g)}
+/* services */
+#services{background:var(--g2)}
+.fl{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:34px 0 22px}
+.chips{display:flex;gap:6px}
+.chips button{border:1.5px solid var(--g);background:transparent;padding:10px 20px;cursor:pointer;border-radius:3px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--g);color:#fff}
+.fl select,.fl input{padding:11px 14px;border:1.5px solid var(--g3);background:#fff;border-radius:3px;min-width:200px}
+.fl label{display:flex;flex-direction:column;font-size:13px;color:var(--mu);gap:5px}
+.sv{background:var(--w);border:1px solid var(--g3)}
+.sr{border-bottom:1px solid var(--ln)}.sr:last-child{border-bottom:0}
+.sr>button{width:100%;display:grid;grid-template-columns:2.2fr 1fr .9fr 1fr 30px;gap:16px;align-items:center;padding:20px 22px;background:none;border:0;text-align:left;cursor:pointer}
+.sr>button:hover{background:var(--bg)}
+.sr strong{font:500 21px var(--d)}.sr .m{color:var(--mu);font-size:15px}.sr .p{font:500 19px var(--d);text-align:right;font-variant-numeric:tabular-nums}
+.pm{font-size:22px;color:var(--g);transition:transform .3s;text-align:center}.sr.open .pm{transform:rotate(45deg)}
+.sd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.sr.open .sd{grid-template-rows:1fr}
+.sd>div{overflow:hidden}.sd .in{padding:0 22px 22px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.sd p{max-width:620px;color:var(--mu)}
+.none{padding:34px 22px;color:var(--mu)}
+.hd{display:grid;grid-template-columns:2.2fr 1fr .9fr 1fr 30px;gap:16px;padding:12px 22px;font-size:13px;color:var(--mu);border-bottom:2px solid var(--g)}
+.hd span:nth-child(4){text-align:right}
+/* audience */
+.au{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border-top:2px solid var(--g)}
+.au>div{padding:28px 36px 10px 0}.au>div+div{padding-left:36px;border-left:1px solid var(--ln)}
+.au h3{font-size:30px;margin-bottom:12px}
+.au ul{list-style:none;padding:0;margin:0 0 20px}.au li{padding:11px 0;border-top:1px solid var(--ln)}
+/* packages */
+#packages{background:var(--g);color:#fff}
+.tw{overflow-x:auto;margin-top:34px}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:16px 14px;text-align:left;border-bottom:1px solid #2c5a4e;vertical-align:top}
+th{font:500 26px var(--d);vertical-align:bottom}
+th .pp{display:block;font:400 17px var(--b);color:#b6d1c6;margin:4px 0 12px}
+td:first-child{color:#b6d1c6;width:28%}
+#packages .btn{background:transparent;border-color:#fff;color:#fff;padding:9px 18px;font-size:15px}#packages .btn:hover{background:#fff;color:var(--g)}
+th.rec{background:#17534a}
+/* process */
+.pr{margin-top:36px;position:relative;max-width:780px}
+.pr li{list-style:none;display:grid;grid-template-columns:70px 1fr;gap:22px;padding:0 0 32px;position:relative}
+.pr li::before{content:"";position:absolute;left:23px;top:50px;bottom:0;width:2px;background:var(--g3)}
+.pr li:last-child::before{display:none}
+.pr ol{margin:0;padding:0}
+.pr i{width:48px;height:48px;border:2px solid var(--g);border-radius:50%;display:grid;place-items:center;font:500 20px var(--d);font-style:normal;background:var(--bg)}
+.pr h3{font-size:25px;margin-bottom:6px}.pr p{color:var(--mu)}
+/* calc */
+#calc{background:var(--g2)}
+.cc{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;margin-top:36px}
+.fld{margin-bottom:22px}.lab{display:block;font-size:14px;color:var(--mu);margin-bottom:8px}
+.fld input[type=range]{width:100%;accent-color:var(--g)}
+.out{font:500 20px var(--d);float:right}
+.chk{display:flex;gap:10px;align-items:center;margin-bottom:10px;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--g)}
+.rs{background:var(--w);border:1px solid var(--g3);padding:30px;align-self:start}
+.rs .sum{font:500 clamp(38px,5.4vw,58px)/1 var(--d);color:var(--g);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.rs ul{list-style:none;margin:18px 0 22px;padding:0}.rs li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--ln);font-size:15px}
+.note{font-size:13px;color:var(--mu)}
+/* faq */
+.faq{max-width:820px;margin-top:30px}
+.faq details{border-top:1px solid var(--g3)}.faq details:last-child{border-bottom:1px solid var(--g3)}
+.faq summary{cursor:pointer;padding:20px 4px;font:500 21px var(--d);list-style:none;display:flex;justify-content:space-between;gap:14px}
+.faq summary::after{content:"+";font-size:26px;line-height:1;color:var(--am);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 4px 20px;color:var(--mu);max-width:620px}
+/* form */
+#consult{background:var(--w);border-top:1px solid var(--ln)}
+.fm{display:grid;grid-template-columns:1fr 1.25fr;gap:52px}
+.cf{margin-top:26px;border-top:1px solid var(--ln)}.cf div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--ln)}.cf span{color:var(--mu)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:30px;border:1px solid var(--g3);background:var(--bg)}
+form .full{grid-column:1/-1}
+.f label{display:block;font-size:14px;color:var(--mu);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;padding:12px;border:1.5px solid var(--g3);background:#fff;border-radius:3px}
+.f.bad input,.f.bad select{border-color:#b3261e}
+.err{color:#b3261e;font-size:13px;min-height:16px;margin-top:3px}
+.okm{display:none;background:var(--g2);border:1.5px solid var(--g);padding:16px;font-size:15px}.okm.show{display:block}
+footer{background:var(--g);color:#c6d6cc;padding:60px 0 36px}
+.cg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer h3{font:600 16px var(--b);color:#fff;margin-bottom:8px}
+footer .logo{color:#fff;font-size:40px}
+.small{margin-top:30px;font-size:13px;opacity:.75}
+@media (max-width:900px){
+section{padding:62px 0}.burger{display:block}
+nav{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--ln);max-height:0;overflow:hidden;transition:max-height .3s}nav.open{max-height:480px}
+nav ul{flex-direction:column;gap:0;padding:0 24px 10px}nav a{display:block;padding:13px 0;border-bottom:1px solid var(--ln);font-size:17px}
+.hero{padding-top:100px}
+.hero .wrap,.cc,.fm,.cg,.au{grid-template-columns:1fr;gap:30px}
+.au>div+div{padding-left:0;border-left:0;border-top:1px solid var(--ln);padding-top:26px}
+.hd{display:none}
+.sr>button{grid-template-columns:1fr 26px;gap:4px 12px;padding:18px 14px}.sr .m{display:none}.sr .p{text-align:left;font-size:16px;grid-column:1}.sr .pm{grid-row:1;grid-column:2}
+.sr .mm{display:block;grid-column:1;color:var(--mu);font-size:14px}
+.led{padding:20px}
+form{grid-template-columns:1fr;padding:20px}
+.fl select,.fl input{min-width:0;width:100%}.fl label{flex:1 1 100%}
+}
+@media (min-width:901px){.mm{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top" aria-label="Balans, на початок">balans<i>.</i></a>
+<nav id="nav" aria-label="Основна навігація"><ul><li><a href="#services">Послуги</a></li><li><a href="#for">Кому</a></li><li><a href="#packages">Пакети</a></li><li><a href="#process">Процес</a></li><li><a href="#calc">Калькулятор</a></li><li><a href="#faq">FAQ</a></li><li><a href="#consult">Консультація</a></li></ul></nav>
+<a class="btn" href="#consult" style="padding:9px 18px;font-size:15px">Консультація</a>
+<button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Бухгалтерія, в якій усе сходиться</h1>
+<p class="l">Ведемо облік і звітність для підприємців та компаній. Реєструємо бізнес, готуємо документи, пояснюємо прості речі простими словами.</p>
+<div class="acts"><a class="btn" href="#consult">Замовити консультацію</a><a class="btn o" href="#calc">Розрахувати пакет</a></div>
+</div>
+<div class="led" role="img" aria-label="Приклад місячного звіту">
+<h3>Місячний звіт</h3><small>приклад, демонстраційні цифри</small>
+<div class="lr"><span>Надходження</span><b data-n="248300">0,00</b></div>
+<div class="lr"><span>Витрати</span><b data-n="171900">0,00</b></div>
+<div class="lr"><span>Податки й внески</span><b data-n="22450">0,00</b></div>
+<div class="lr tot"><span>Залишок</span><b data-n="53950">0,00</b></div>
+<div class="lr"><span>Різниця з банком</span><b data-n="0">0,00</b></div>
+</div>
+</div></div>
+
+<section id="services"><div class="wrap">
+<h2>Послуги</h2>
+<div class="fl">
+<div class="chips" id="who" role="group" aria-label="Тип клієнта"><button type="button" data-w="" aria-pressed="true">Усі</button><button type="button" data-w="fop" aria-pressed="false">Для ФОП</button><button type="button" data-w="tov" aria-pressed="false">Для компаній</button></div>
+<label>Категорія<select id="cat"><option value="">Усі категорії</option></select></label>
+<label>Пошук<input type="search" id="q" placeholder="Наприклад, реєстрація"></label>
+</div>
+<div class="sv"><div class="hd"><span>Послуга</span><span>Для кого</span><span>Строк</span><span>Вартість</span><span></span></div><div id="sl"></div></div>
+<p class="note" style="margin-top:12px">Ціни демонстраційні, вказано «від». Точну вартість називаємо після короткої розмови.</p>
+</div></section>
+
+<section id="for"><div class="wrap">
+<h2>З чим допомагаємо</h2>
+<div class="au">
+<div><h3>Підприємцям</h3><ul><li>Реєстрація ФОП і вибір системи оподаткування</li><li>Підготовка податкової звітності</li><li>Облік доходів і витрат</li><li>Закриття та зміна даних</li></ul><button class="btn o" type="button" data-w="fop">Послуги для ФОП</button></div>
+<div><h3>Компаніям</h3><ul><li>Повний бухгалтерський облік</li><li>Кадри, зарплата, звіти за працівників</li><li>Первинні документи й договори</li><li>Фінансовий звіт для власників</li></ul><button class="btn o" type="button" data-w="tov">Послуги для компаній</button></div>
+</div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+<h2>Пакети супроводження</h2>
+<div class="tw"><table><caption style="position:absolute;left:-9999px">Порівняння пакетів</caption><thead id="ph"></thead><tbody id="pb"></tbody></table></div>
+<p style="margin-top:14px;color:#b6d1c6;font-size:14px">Демонстраційні умови. Вартість залежить від кількості документів і працівників, розрахуйте нижче.</p>
+</div></section>
+
+<section id="process"><div class="wrap">
+<h2>Як ми працюємо</h2>
+<div class="pr"><ol>
+<li><i>1</i><div><h3>Знайомство</h3><p>Короткий дзвінок на 15 хвилин. З’ясовуємо, чим займається бізнес і з чим потрібна допомога. Безкоштовно.</p></div></li>
+<li><i>2</i><div><h3>Пропозиція</h3><p>Називаємо пакет і вартість письмово. Без прихованих платежів.</p></div></li>
+<li><i>3</i><div><h3>Передача справ</h3><p>Отримуємо доступи й документи, перевіряємо стан обліку та звітності.</p></div></li>
+<li><i>4</i><div><h3>Щомісячна робота</h3><p>Ведемо облік, готуємо звіти, нагадуємо про строки. Зв’язок — у месенджері.</p></div></li>
+<li><i>5</i><div><h3>Підсумок</h3><p>Раз на квартал підсумовуємо результати й радимо, що змінити.</p></div></li>
+</ol></div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+<h2>Калькулятор пакета</h2>
+<div class="cc">
+<div>
+<div class="fld"><span class="lab">Хто ви</span><div class="chips" id="ct" role="group" aria-label="Тип клієнта"><button type="button" data-c="fop" aria-pressed="true">ФОП</button><button type="button" data-c="tov" aria-pressed="false">Компанія</button></div></div>
+<div class="fld"><label class="lab" for="cd">Документів на місяць <b class="out" id="cdo"></b></label><input type="range" id="cd" min="0" max="200" step="5" value="30"></div>
+<div class="fld"><label class="lab" for="ce">Працівників <b class="out" id="ceo"></b></label><input type="range" id="ce" min="0" max="30" value="0"></div>
+<div class="fld"><span class="lab">Додатково</span>
+<label class="chk"><input type="checkbox" data-x="1200"> Платник ПДВ (+1 200 грн)</label>
+<label class="chk"><input type="checkbox" data-x="1500"> Фінансовий звіт щомісяця (+1 500 грн)</label>
+<label class="chk"><input type="checkbox" data-x="1400"> Консультації, 2 години на місяць (+1 400 грн)</label></div>
+</div>
+<div class="rs" aria-live="polite"><span class="lab">Орієнтовно на місяць</span><div class="sum" id="sum"></div><div id="rec" style="color:var(--g);font-weight:600"></div><ul id="rl"></ul><button class="btn" type="button" id="toC">Замовити консультацію</button><p class="note" style="margin-top:12px">Демонстраційний розрахунок. Ціни вигадані.</p></div>
+</div>
+</div></section>
+
+<section id="faq" style="background:var(--w);border-top:1px solid var(--ln)"><div class="wrap">
+<h2>Часті запитання</h2>
+<div class="faq">
+<details><summary>Чи можна працювати дистанційно?</summary><p>Так. Документи передаються через месенджер або захищену пошту, консультації проходять по телефону чи у відео.</p></details>
+<details><summary>Хто відповідає за звіти?</summary><p>Звіти готуємо ми, але підписуєте й несете відповідальність ви. Перед поданням ми показуємо, що саме буде надіслано.</p></details>
+<details><summary>Скільки коштує консультація?</summary><p>Знайомство на 15 хвилин безкоштовне. Далі — за тарифом: годинна консультація коштує від 800 гривень.</p></details>
+<details><summary>Чи можна передати вже запущений облік?</summary><p>Так. Ми перевіримо поточний стан, виправимо помилки та продовжимо ведення.</p></details>
+<details><summary>Як розірвати співпрацю?</summary><p>Попередньо повідомте за місяць. Ми передаємо документи й звіти наступному бухгалтеру.</p></details>
+</div>
+</div></section>
+
+<section id="consult"><div class="wrap fm">
+<div><h2>Консультація</h2><p style="margin-top:20px;color:var(--mu);max-width:400px">Оберіть формат, залиште контакти, і ми зв’яжемося у вказаний час. Форма демонстраційна: дані нікуди не надсилаються.</p>
+<div class="cf"><div><span>Знайомство, 15 хвилин</span><b>безкоштовно</b></div><div><span>Консультація, 60 хвилин</span><b>від 800 грн</b></div><div><span>Письмова відповідь</span><b>від 500 грн</b></div></div></div>
+<form id="form" novalidate>
+<div class="f"><label for="ct2">Хто ви</label><select id="ct2"><option value="fop">ФОП</option><option value="tov">Компанія</option><option value="new">Ще не зареєстровані</option></select></div>
+<div class="f"><label for="fs">Тема</label><select id="fs"></select></div>
+<div class="f"><label for="ff">Формат</label><select id="ff"><option>Знайомство, 15 хвилин (безкоштовно)</option><option>Відеозустріч, 60 хвилин</option><option>Зустріч в офісі, 60 хвилин</option><option>Письмова відповідь</option></select></div>
+<div class="f"><label for="ft">Зручний час</label><select id="ft"><option>9:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option></select></div>
+<div class="f"><label for="n">Ім’я</label><input id="n" autocomplete="name"><div class="err"></div></div>
+<div class="f"><label for="p">Телефон</label><input id="p" type="tel" inputmode="tel" placeholder="+380" autocomplete="tel"><div class="err"></div></div>
+<div class="f full"><label for="e">Пошта (необов’язково)</label><input id="e" type="email" autocomplete="email"><div class="err"></div></div>
+<div class="f full"><label for="ms">Що потрібно з’ясувати</label><textarea id="ms" rows="3"></textarea></div>
+<div class="f full"><label class="chk" style="font-size:14px"><input type="checkbox" id="ag"> Погоджуюся на обробку контактних даних для зв’язку</label><div class="err"></div></div>
+<div class="full"><button class="btn" type="submit">Замовити консультацію</button></div>
+<div class="okm full" id="ok" role="status"></div>
+</form>
+</div></section>
+</main>
+
+<footer id="contacts"><div class="wrap"><div class="cg">
+<div><div class="logo">balans<i style="font-style:normal;color:#e2b768">.</i></div></div>
+<div><h3>Контакти</h3><p>вул. Демонстраційна, 3, Київ<br>+38 (000) 000-00-00<br>office@balans.example</p></div>
+<div><h3>Графік</h3><p>Пн–Пт 9:00–18:00<br>Сб–Нд — вихідні</p></div>
+</div><p class="small">Демонстраційний сайт для портфоліо. Компанія, ціни й контакти вигадані. Матеріали сайту не є податковою або юридичною консультацією.</p></div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var uah=function(v){return Math.round(v).toLocaleString('uk-UA')+' грн'};
+var CAT=['Супроводження','Реєстрація','Звітність','Документи','Консультації'];
+var SV=[['Бухгалтерське супроводження ФОП','fop',0,900,'/ міс','щомісяця','Облік доходів, підготовка звітів, нагадування про строки, відповіді на запитання.'],
+['Бухгалтерське супроводження компанії','tov',0,3000,'/ міс','щомісяця','Повний облік, звітність, зв’язок із банком і податковою, щомісячний підсумок.'],
+['Реєстрація ФОП','fop',1,600,'','1–3 дні','Підготовка документів, подання, консультація щодо вибору системи оподаткування.'],
+['Реєстрація ТОВ','tov',1,3500,'','3–5 днів','Підготовка статуту й документів, подання, допомога з відкриттям рахунку.'],
+['Підготовка податкової звітності','both',2,500,'/ звіт','за домовленістю','Заповнення, перевірка й подання звітів у встановлені строки.'],
+['Зміна даних або закриття','both',1,1200,'','3–7 днів','Внесення змін до реєстру або закриття ФОП чи компанії з підготовкою документів.'],
+['Кадровий облік і зарплата','tov',0,250,'/ працівник','щомісяця','Накази, табелі, нарахування зарплати й подання звітів за працівників.'],
+['Первинні документи','both',3,400,'/ пакет','1–2 дні','Накладні, акти, договори: підготовка й перевірка за вашими даними.'],
+['Фінансове супроводження','tov',0,2500,'/ міс','щомісяця','Бюджет, рух грошей, звіт для власників із поясненнями.'],
+['Консультація, 60 хвилин','both',4,800,'','за записом','Відповіді на запитання з обліку та звітності. Можна відео чи в офісі.'],
+['Відновлення обліку','both',0,2500,'','5–10 днів','Приводимо в порядок запущений облік: документи, звірки, звіти.'],
+['Підготовка до перевірки','both',2,1800,'','2–5 днів','Перевіряємо документи та облік, готуємо пояснення за вашими запитами.']
+].map(function(a,i){return{id:i,n:a[0],w:a[1],c:a[2],p:a[3],u:a[4],t:a[5],d:a[6]}});
+var W={fop:'ФОП',tov:'Компанії',both:'ФОП і компанії'};
+var who='';
+$('#cat').insertAdjacentHTML('beforeend',CAT.map(function(c,i){return '<option value="'+i+'">'+c+'</option>'}).join(''));
+function render(){var c=$('#cat').value,q=$('#q').value.trim().toLowerCase();
+var r=SV.filter(function(s){return(!who||s.w===who||s.w==='both')&&(c===''||s.c===+c)&&(!q||(s.n+' '+s.d).toLowerCase().indexOf(q)>=0)});
+$('#sl').innerHTML=r.length?r.map(function(s){return '<div class="sr" id="s'+s.id+'"><button type="button" aria-expanded="false" data-s="'+s.id+'"><strong>'+esc(s.n)+'</strong><span class="m">'+W[s.w]+'</span><span class="m">'+s.t+'</span><span class="p">від '+s.p.toLocaleString('uk-UA')+' грн '+s.u+'</span><span class="pm" aria-hidden="true">+</span><span class="mm">'+W[s.w]+' · '+s.t+'</span></button><div class="sd"><div><div class="in"><p>'+esc(s.d)+'</p><button class="btn" type="button" data-o="'+s.id+'">Обговорити послугу</button></div></div></div></div>'}).join(''):'<p class="none">Нічого не знайдено. Змініть фільтри або пошуковий запит.</p>'}
+function setWho(w){who=w;document.querySelectorAll('#who button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===w)});render()}
+$('#who').addEventListener('click',function(e){var b=e.target.closest('button');if(b)setWho(b.dataset.w)});
+$('#for').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(b){setWho(b.dataset.w);$('#services').scrollIntoView()}});
+$('#cat').addEventListener('change',render);$('#q').addEventListener('input',render);
+$('#sl').addEventListener('click',function(e){var o=e.target.closest('[data-o]'),t=e.target.closest('[data-s]');
+if(o){$('#fs').value=o.dataset.o;$('#consult').scrollIntoView();return}
+if(t){var r=t.parentNode,x=!r.classList.contains('open');r.classList.toggle('open',x);t.setAttribute('aria-expanded',x)}});
+/* packages */
+var PK=[['Базовий','від 900 грн / міс'],['Стандарт','від 2 800 грн / міс'],['Повний','від 6 500 грн / міс']];
+var PR=[['Первинні документи','до 30','до 100','без ліміту'],['Податкова звітність','✓','✓','✓'],['Кадровий облік','—','до 5 працівників','без ліміту'],['Консультації','за запитом','1 година на місяць','3 години на місяць'],['Фінансовий звіт','—','раз на квартал','щомісяця'],['Персональний бухгалтер','—','✓','✓']];
+var rec=1;
+function drawPk(){$('#ph').innerHTML='<tr><th></th>'+PK.map(function(p,i){return '<th'+(i===rec?' class="rec"':'')+'>'+p[0]+(i===rec?' <small style="font:400 13px var(--b);color:#e2b768">рекомендовано вам</small>':'')+'<span class="pp">'+p[1]+'</span><button class="btn" type="button" data-pk="'+p[0]+'">Обрати</button></th>'}).join('')+'</tr>';$('#pb').innerHTML=PR.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')}
+$('#packages').addEventListener('click',function(e){var b=e.target.closest('[data-pk]');if(b){$('#ms').value='Цікавить пакет «'+b.dataset.pk+'».';$('#consult').scrollIntoView()}});
+/* calc */
+var ct='fop',ex=0;
+function calc(){var d=+$('#cd').value,e=+$('#ce').value;$('#cdo').textContent=d;$('#ceo').textContent=e;
+var base=ct==='fop'?900:3000,dd=d*6,ee=e*250,tot=base+dd+ee+ex;
+$('#sum').textContent='від '+uah(tot);
+rec=tot<2800?0:tot<6500?1:2;$('#rec').textContent='Підходить пакет «'+PK[rec][0]+'»';
+$('#rl').innerHTML='<li><span>Базовий облік ('+(ct==='fop'?'ФОП':'компанія')+')</span><span>'+uah(base)+'</span></li><li><span>Документи: '+d+' × 6 грн</span><span>'+uah(dd)+'</span></li>'+(e?'<li><span>Працівники: '+e+' × 250 грн</span><span>'+uah(ee)+'</span></li>':'')+(ex?'<li><span>Додаткові послуги</span><span>'+uah(ex)+'</span></li>':'');drawPk()}
+$('#ct').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;ct=b.dataset.c;document.querySelectorAll('#ct button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});calc()});
+['#cd','#ce'].forEach(function(s){$(s).addEventListener('input',calc)});
+document.querySelectorAll('[data-x]').forEach(function(c){c.addEventListener('change',function(){ex=0;document.querySelectorAll('[data-x]').forEach(function(x){if(x.checked)ex+=+x.dataset.x});calc()})});
+$('#toC').addEventListener('click',function(){$('#ct2').value=ct;$('#ms').value='Розрахунок: '+$('#sum').textContent+' на місяць, документів: '+$('#cd').value+', працівників: '+$('#ce').value+'.';$('#consult').scrollIntoView()});
+/* form */
+$('#fs').innerHTML=SV.map(function(s){return '<option value="'+s.id+'">'+esc(s.n)+'</option>'}).join('');
+function bad(el,m){var f=el.closest('.f');f.classList.add('bad');f.querySelector('.err').textContent=m;return false}
+function good(el){var f=el.closest('.f');f.classList.remove('bad');f.querySelector('.err').textContent=''}
+$('#form').addEventListener('submit',function(e){e.preventDefault();var ok=true,n=$('#n'),p=$('#p'),m=$('#e'),a=$('#ag');[n,p,m,a].forEach(good);
+if(n.value.trim().length<2)ok=bad(n,'Вкажіть ім’я');
+if(p.value.replace(/\D/g,'').length<10)ok=bad(p,'Введіть телефон, мінімум 10 цифр');
+if(m.value&&!/^\S+@\S+\.\S+$/.test(m.value))ok=bad(m,'Перевірте адресу пошти');
+if(!a.checked)ok=bad(a,'Потрібна згода на зв’язок');
+var o=$('#ok');if(!ok){o.classList.remove('show');return}
+o.textContent=n.value.trim()+', дякуємо! Демонстраційна заявка: «'+SV[+$('#fs').value].n+'», '+$('#ft').value+'. Заявку не надіслано. У реальній компанії ми зателефонували б на '+p.value.trim()+'.';o.classList.add('show');this.reset()});
+/* hero numbers */
+(function(){var els=document.querySelectorAll('[data-n]'),rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches,f=function(v){return v.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2})};
+els.forEach(function(el){var t=+el.dataset.n;if(rm||!t){el.textContent=f(t);return}var s=null;(function st(ts){if(!s)s=ts;var k=Math.min(1,(ts-s)/1200);el.textContent=f(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)})(performance.now())})})();
+var nv=$('#nav'),bg=$('#burger');
+bg.addEventListener('click',function(){var o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+nv.addEventListener('click',function(e){if(e.target.tagName==='A'){nv.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+render();calc();
+})();
+</script>
+</body>
+</html>
